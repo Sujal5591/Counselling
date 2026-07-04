@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAATHICARE Counseling Login</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(rgba(51,51,51,0.7), rgba(51,51,51,0.7)), 
+                  url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .login-card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
+    }
+    .login-card h2 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #333;
+    }
+    .login-card label {
+      font-weight: 500;
+      margin-top: .5rem;
+    }
+    .login-card .btn-primary {
+      background-color: #007bff;
+      border: none;
+      width: 100%;
+      padding: .75rem;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+    .login-card .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    .login-card #loginMsg {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h2><i class="bi bi-person-circle me-2"></i>Login to SAATHICARE</h2>
+    <form id="loginForm">
+      <div class="mb-3">
+        <label for="role" class="form-label">Select Role</label>
+        <select id="role" class="form-select" required>
+          <option value="">-- Choose Account Type --</option>
+          <option value="client">Client</option>
+          <option value="counselor">Counselor</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Login</button>
+      <p id="loginMsg" class="text-muted"></p>
+    </form>
+    <div class="text-center mt-3">
+      <small>Don’t have an account? <a href="./register.html" class="text-decoration-none">Register here</a></small>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Optional custom script -->
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('loginMsg').innerText = 'Logging in...';
+      // Add your login logic here
+    });
+  </script>
+</body>
+</html>

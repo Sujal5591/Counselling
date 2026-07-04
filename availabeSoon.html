@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAATHICARE – Feature Coming Soon</title>
+  <style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #0B1736, #4B1F75);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  #gameArea {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2) inset;
+  }
+
+  .basket {
+    position: absolute;
+    bottom: 10px;
+    width: 80px;
+    height: 30px;
+    background: linear-gradient(to bottom, #ffd700, #e6c200);
+    border-radius: 5px;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+    transition: transform 0.1s;
+  }
+
+  .star {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: gold;
+    clip-path: polygon(
+      50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+      50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+    );
+    box-shadow: 0 0 8px gold, 0 0 15px rgba(255,255,0,0.3);
+  }
+
+  .score {
+    margin-top: 10px;
+    font-size: 1.2rem;
+  }
+
+  .restart-btn, .start-btn {
+    margin-top: 8px;
+    background: #ffd700;
+    border: none;
+    padding: 8px 20px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #333;
+  }
+
+  .restart-btn:hover, .start-btn:hover {
+    background: #f7c600;
+  }
+
+  #gameOverMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: #ffd700;
+    text-align: center;
+    display: none;
+    background: rgba(0,0,0,0.6);
+    padding: 20px 30px;
+    border-radius: 10px;
+  }
+
+  #startButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffd700;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1.3rem;
+    border-radius: 8px;
+    color: #333;
+    cursor: pointer;
+  }
+
+  #startButton:hover {
+    background: #f7c600;
+  }
+</style>
+</head>
+<body>
+  <h1>⭐ New Feature Coming Soon</h1>
+  <p>We’re working hard to launch our next big counseling feature.  
+     In the meantime, relax by catching falling stars below!</p>
+
+  <div id="gameArea">
+    <div class="basket" id="basket"></div>
+    <div id="gameOverMessage">Game Over!<br>Your Final Score: <span id="finalScore"></span></div>
+    <button id="startButton">Start Game</button>
+  </div>
+  <div class="score">Score: <span id="score">0</span> | Missed: <span id="missed">0</span>/5</div>
+  <button class="restart-btn" onclick="restartGame()">Restart Game</button>
+
+  <script>
+  const gameArea = document.getElementById('gameArea');
+  const basket = document.getElementById('basket');
+  const scoreEl = document.getElementById('score');
+  const missedEl = document.getElementById('missed');
+  const gameOverMessage = document.getElementById('gameOverMessage');
+  const finalScoreSpan = document.getElementById('finalScore');
+  const startButton = document.getElementById('startButton');
+
+  let score = 0, missed = 0, starSpeed = 3;
+  let stars = [], gameActive = false;
+
+  // Basket control
+  function moveBasket(x) {
+    const rect = gameArea.getBoundingClientRect();
+    let posX = x - rect.left - basket.offsetWidth/2;
+    posX = Math.max(0, Math.min(gameArea.offsetWidth - basket.offsetWidth, posX));
+    basket.style.left = posX + 'px';
+  }
+
+  gameArea.addEventListener('mousemove', (e) => { if(gameActive) moveBasket(e.clientX); });
+  gameArea.addEventListener('touchmove', (e) => { if(gameActive) moveBasket(e.touches[0].clientX); });
+
+  // Keyboard support
+  document.addEventListener('keydown', (e) => {
+    if(!gameActive) return;
+    let left = parseInt(basket.style.left || 0);
+    if(e.key === 'ArrowLeft') moveBasket(left - 20 + gameArea.getBoundingClientRect().left + basket.offsetWidth/2);
+    if(e.key === 'ArrowRight') moveBasket(left + 20 + gameArea.getBoundingClientRect().left + basket.offsetWidth/2);
+  });
+
+  function createStar() {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random() * (gameArea.offsetWidth - 25) + 'px';
+    star.style.top = '0px';
+    gameArea.appendChild(star);
+    stars.push(star);
+  }
+
+  function animateStars() {
+    if(!gameActive) return;
+    stars.forEach((star, idx) => {
+      let top = parseFloat(star.style.top);
+      star.style.top = top + starSpeed + 'px';
+
+      const starRect = star.getBoundingClientRect();
+      const basketRect = basket.getBoundingClientRect();
+
+      if(starRect.bottom >= basketRect.top &&
+         starRect.right >= basketRect.left &&
+         starRect.left <= basketRect.right &&
+         starRect.top <= basketRect.bottom) {
+        score++;
+        scoreEl.textContent = score;
+        star.remove();
+        stars.splice(idx, 1);
+        if(score % 5 === 0) starSpeed += 1;
+      }
+
+      if(top > gameArea.offsetHeight) {
+        missed++;
+        missedEl.textContent = missed;
+        star.remove();
+        stars.splice(idx, 1);
+        if(missed >= 5) endGame();
+      }
+    });
+
+    requestAnimationFrame(animateStars);
+  }
+
+  let spawnInterval;
+  function startGame() {
+    score = 0; missed = 0; starSpeed = 3;
+    scoreEl.textContent = score;
+    missedEl.textContent = missed;
+    gameActive = true;
+    basket.style.display = 'block';
+    startButton.style.display = 'none';
+    gameOverMessage.style.display = 'none';
+    stars.forEach(s => s.remove());
+    stars = [];
+
+    spawnInterval = setInterval(createStar, 800);
+    requestAnimationFrame(animateStars);
+  }
+
+  function endGame() {
+    gameActive = false;
+    clearInterval(spawnInterval);
+    stars.forEach(s => s.remove());
+    stars = [];
+    finalScoreSpan.textContent = score;
+    gameOverMessage.style.display = 'block';
+    basket.style.display = 'none';
+    startButton.style.display = 'block';
+    startButton.textContent = 'Play Again';
+  }
+
+  startButton.addEventListener('click', startGame);
+  function restartGame() { startGame(); }
+</script>
+
+</body>
+</html>

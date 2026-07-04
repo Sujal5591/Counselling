@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Dashboard - MAN-AUGAT</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --bg1: #e9fbff;
+      --bg2: #f6fcff;
+      --accent1: #6ec1e4;
+      --accent2: #2ed573;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.7);
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(6, 24, 46, 0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#0f172a;
+      min-height:100vh;
+      display:flex;
+      gap:20px;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:260px;
+      background:linear-gradient(180deg,#071739 0%, #0a2548 100%);
+      color:white;
+      padding:22px;
+      border-top-right-radius:20px;
+      border-bottom-right-radius:20px;
+      height:100vh;
+      position:sticky;
+      top:0;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .brand .logo{
+      width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:white;font-size:18px;
+      box-shadow:0 6px 18px rgba(46,213,115,0.15);
+    }
+    .brand h2{margin:0;font-size:18px}
+    .nav{
+      margin-top:18px;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .nav button{
+      background:transparent;border:none;color:rgba(255,255,255,0.9);
+      padding:12px 14px;border-radius:10px;text-align:left;cursor:pointer;
+      display:flex;align-items:center;gap:12px;font-weight:600;
+      transition:all .18s;
+    }
+    .nav button:hover, .nav button.active{
+      background:rgba(255,255,255,0.06);transform:translateX(4px);
+    }
+    .nav button .ico{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+
+    .sidebar .small{color:rgba(255,255,255,0.65);font-size:13px;margin-top:18px}
+    .sidebar footer{position:absolute;bottom:18px;left:22px;color:rgba(255,255,255,0.6);font-size:13px}
+
+    /* MAIN */
+    .main{
+      flex:1;
+      padding:26px;
+      overflow:auto;
+    }
+
+    header.topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:18px;
+    }
+    .search{
+      display:flex;align-items:center;gap:10px;background:var(--card-bg);padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);
+      min-width:320px;
+    }
+    .search input{border:none;outline:none;font-size:14px}
+    .profile{
+      display:flex;align-items:center;gap:12px;
+    }
+    .profile .avatar{width:42px;height:42px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
+
+    .card{
+      background:var(--card-bg);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 8px;font-size:15px}
+    .kpi-value{font-size:20px;font-weight:700}
+
+    /* Layout - grid for charts */
+    .grid{
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .charts{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      gap:18px;
+    }
+
+    .big-chart{
+      height:320px;padding:14px;display:flex;flex-direction:column;gap:8px;
+    }
+    .small-charts{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+
+    .side-column{
+      display:flex;flex-direction:column;gap:14px;
+    }
+
+    /* Categories */
+    .categories .category{
+      display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(135deg,#e0f7fa,#b2ebf2);cursor:pointer;font-weight:600;
+    }
+    .categories .sub{display:none;flex-direction:column;margin-top:8px;margin-left:10px;gap:8px}
+    .sub .item{padding:8px;border-radius:8px;background:#f6fdff;font-weight:500;cursor:pointer}
+
+    /* chat */
+    .chatbox{height:300px;display:flex;flex-direction:column}
+    .messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:78%;padding:10px;border-radius:10px;background:#f1f6ff}
+    .msg.you{align-self:flex-end;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+    .chat-input{display:flex;gap:8px;border-top:1px solid #eee;padding:10px}
+    .chat-input input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6eef5}
+
+    /* responsive */
+    @media(max-width:1000px){
+      .sidebar{display:none}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">PP</div>
+      <div>
+        <h2>Private Padhai</h2>
+        <div style="font-size:12px;color:rgba(255,255,255,0.7)">AI Counsellor</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" onclick="openTab('dashboard', this)"><span class="ico">🏠</span> Home</button>
+      <button onclick="openTab('rewards', this)"><span class="ico">🎁</span> Rewards</button>
+      <button onclick="openTab('mentors', this)"><span class="ico">👨‍🏫</span> Mentors</button>
+      <button onclick="openTab('reports', this)"><span class="ico">📊</span> Reports</button>
+      <button onclick="openTab('settings', this)"><span class="ico">⚙️</span> Settings</button>
+    </nav>
+
+    <div class="small">Quick Actions</div>
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+      <button style="padding:10px;border-radius:10px;border:none;cursor:pointer;background:#0e355d;color:white" onclick="startChat()">Start Free Chat</button>
+      <button style="padding:10px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:white;border:1px solid rgba(255,255,255,0.08)">Refer & Earn</button>
+    </div>
+
+    <footer>v1.0 • &copy; MAN- AUGAT </footer>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="search card">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#0f172a" stroke-width="2"/></svg>
+          <input id="globalSearch" placeholder="Search reports, mentors, topics..." />
+        </div>
+      </div>
+
+      <div class="profile">
+        <div style="text-align:right">
+          <div style="font-weight:700">HELLO USER </div>
+          <div style="font-size:13px;color:var(--muted)">Creator •  MAN-AUGAT </div>
+        </div>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <section id="dashboard" class="tab active">
+
+      <!-- Banner -->
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 6px">“I’m all set, just share what’s on your mind.”</h2>
+          <div style="color:var(--muted)">Get personalized guidance — student help, career advice, or mental wellbeing.</div>
+          <div style="margin-top:12px">
+            <button onclick="startChat()" style="padding:10px 18px;border-radius:30px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;font-weight:700;cursor:pointer">Start Free Chat</button>
+          </div>
+        </div>
+        <img alt="dashboard-illustration" src="https://cdn-icons-png.flaticon.com/512/833/833472.png" style="width:96px;opacity:0.95">
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpis">
+        <div class="card">
+          <h3>Active Users</h3>
+          <div class="kpi-value" id="kpi-users">12,540</div>
+          <div style="font-size:13px;color:var(--muted)">+8.2% this week</div>
+        </div>
+        <div class="card">
+          <h3>Sessions</h3>
+          <div class="kpi-value" id="kpi-sessions">23,120</div>
+          <div style="font-size:13px;color:var(--muted)">+4.1% this week</div>
+        </div>
+        <div class="card">
+          <h3>Mentor Chats</h3>
+          <div class="kpi-value" id="kpi-chats">1,450</div>
+          <div style="font-size:13px;color:var(--muted)">Avg response 2m</div>
+        </div>
+        <div class="card">
+          <h3>Rewards Points</h3>
+          <div class="kpi-value" id="kpi-points">6,120</div>
+          <div style="font-size:13px;color:var(--muted)">Redeem available</div>
+        </div>
+      </div>
+
+      <!-- Grid: charts + side column -->
+      <div class="grid">
+
+        <!-- charts area -->
+        <div class="charts">
+          <div class="big-chart card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>Usage Overview</strong><div style="font-size:13px;color:var(--muted)">Weekly active sessions</div></div>
+              <div style="font-size:13px;color:var(--muted)">Last 7 days</div>
+            </div>
+            <canvas id="lineChart" style="flex:1;height:220px"></canvas>
+          </div>
+
+          <div class="small-charts">
+            <div class="card" style="padding:12px">
+              <h3 style="font-size:14px;margin-bottom:8px">Activity by Channel</h3>
+              <canvas id="barChart" style="height:120px"></canvas>
+            </div>
+            <div class="card" style="padding:12px">
+              <h3 style="font-size:14px;margin-bottom:8px">Category Share</h3>
+              <canvas id="pieChart" style="height:120px"></canvas>
+            </div>
+            <div class="card" style="padding:12px">
+              <h3 style="font-size:14px;margin-bottom:8px">Conversion</h3>
+              <canvas id="doughnutChart" style="height:120px"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- right column -->
+        <aside class="side-column">
+
+          <!-- Issue Categories -->
+          <div class="card categories" id="issuePanel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>Tell Us What’s Up</strong><div style="font-size:13px;color:var(--muted)">Choose your concern</div></div>
+              <button onclick="expandAll()" style="border:none;background:transparent;cursor:pointer;color:var(--muted)">Expand</button>
+            </div>
+
+            <!-- categories list -->
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+              <div class="category" data-key="student">📚 Student Help <span>+</span>
+                <div class="sub">
+                  <div class="item">Kid's Nurture</div>
+                  <div class="item">Secondary Career Guide</div>
+                  <div class="item">Coaching Guide</div>
+                  <div class="item">Stress Relief</div>
+                </div>
+              </div>
+
+              <div class="category" data-key="career">💼 Career Advice <span>+</span>
+                <div class="sub">
+                  <div class="item">Resume Help</div>
+                  <div class="item">Interview Prep</div>
+                  <div class="item">Job Search</div>
+                </div>
+              </div>
+
+              <div class="category" data-key="mental">🧠 Mental Health <span>+</span>
+                <div class="sub">
+                  <div class="item">Stress Relief</div>
+                  <div class="item">Meditation</div>
+                  <div class="item">Counselling</div>
+                </div>
+              </div>
+
+              <div class="category" data-key="tech">💻 Tech Support <span>+</span>
+                <div class="sub">
+                  <div class="item">Coding Help</div>
+                  <div class="item">Bug Fixing</div>
+                  <div class="item">Software Setup</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rewards small card -->
+          <div class="card">
+            <h3 style="margin-bottom:8px">🎁 Rewards</h3>
+            <div style="display:flex;gap:8px;flex-direction:column">
+              <div style="display:flex;justify-content:space-between"><div>Daily Login</div><div style="font-weight:700">+10</div></div>
+              <div style="display:flex;justify-content:space-between"><div>Refer a Friend</div><div style="font-weight:700">+50</div></div>
+              <div style="display:flex;justify-content:space-between"><div>Complete Task</div><div style="font-weight:700">+30</div></div>
+            </div>
+          </div>
+
+          <!-- Chatbox -->
+          <div class="card chatbox">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="margin:0">👋 Chat with Mentor</h3>
+              <div style="font-size:12px;color:var(--muted)">Avg reply 2 min</div>
+            </div>
+            <div class="messages" id="chatMessages">
+              <div class="msg">Hi! I'm your friendly mentor. How can I help today?</div>
+            </div>
+            <div class="chat-input">
+              <input id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()" />
+              <button onclick="sendMessage()" style="padding:10px 12px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;cursor:pointer">Send</button>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- REWARDS TAB -->
+    <section id="rewards" class="tab" style="display:none">
+      <div class="card">
+        <h2>🎁 Your Rewards</h2>
+        <p style="color:var(--muted)">Earn and redeem points</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px">
+        <div class="card"><h3>Daily Login</h3><p>+10 Points</p></div>
+        <div class="card"><h3>Refer a Friend</h3><p>+50 Points</p></div>
+        <div class="card"><h3>Complete Task</h3><p>+30 Points</p></div>
+      </div>
+    </section>
+
+    <!-- MENTORS TAB -->
+    <section id="mentors" class="tab" style="display:none">
+      <div class="card">
+        <h2>👨‍🏫 Connect with Mentors</h2>
+        <p style="color:var(--muted)">Choose a mentor and start a live chat</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:12px;margin-top:12px">
+        <div>
+          <div class="card" style="margin-bottom:12px"><strong>Available Mentors</strong>
+            <div style="display:flex;gap:12px;margin-top:10px">
+              <div style="flex:1;padding:12px;border-radius:10px;background:#fff">Dr. Neha <div style="font-size:12px;color:var(--muted)">Career Counselor</div></div>
+              <div style="flex:1;padding:12px;border-radius:10px;background:#fff">Rohit <div style="font-size:12px;color:var(--muted)">Exam Guide</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Chat History</strong>
+            <div style="margin-top:10px;color:var(--muted)">No active sessions. Start a chat from the right panel or click "Start Free Chat".</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card chatbox" style="height:520px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="margin:0">Live Mentor Chat</h3>
+              <div style="font-size:12px;color:var(--muted)">Online</div>
+            </div>
+            <div class="messages" id="mentorMessages">
+              <div class="msg">Hello! I'm ready to help. What's your goal this week?</div>
+            </div>
+            <div class="chat-input">
+              <input id="mentorInput" placeholder="Message mentor..." onkeydown="if(event.key==='Enter') sendMentorMessage()" />
+              <button onclick="sendMentorMessage()" style="padding:10px 12px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;cursor:pointer">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports / Settings placeholders -->
+    <section id="reports" class="tab" style="display:none">
+      <div class="card"><h2>Reports</h2><p style="color:var(--muted)">Detailed analytics coming soon.</p></div>
+    </section>
+
+    <section id="settings" class="tab" style="display:none">
+      <div class="card"><h2>Settings</h2><p style="color:var(--muted)">Customize your dashboard.</p></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Basic tab switching
+    function openTab(id, btn){
+      document.querySelectorAll('.tab').forEach(t=>t.style.display = 'none');
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      document.getElementById(id).style.display = 'block';
+      // scroll top of main
+      document.querySelector('.main').scrollTop = 0;
+    }
+
+    // Expand / collapse categories
+    document.querySelectorAll('.category').forEach(cat=>{
+      cat.addEventListener('click', function(e){
+        // ignore clicks on subitems
+        if(e.target.classList.contains('item')) return;
+        const sub = this.querySelector('.sub');
+        const plus = this.querySelector('span');
+        if(sub.style.display === 'flex'){
+          sub.style.display = 'none'; plus.textContent = '+';
+        } else {
+          // collapse others (optional)
+          document.querySelectorAll('.category .sub').forEach(s=>s.style.display='none');
+          document.querySelectorAll('.category span').forEach(sp=>sp.textContent='+');
+          sub.style.display = 'flex'; plus.textContent = '−';
+        }
+      })
+    });
+
+    function expandAll(){
+      document.querySelectorAll('.category .sub').forEach(s=>s.style.display='flex');
+      document.querySelectorAll('.category span').forEach(sp=>sp.textContent='−');
+    }
+
+    // Chat (right small chat)
+    function sendMessage(){
+      const input = document.getElementById('chatInput');
+      const box = document.getElementById('chatMessages');
+      if(!input.value.trim()) return;
+      const div = document.createElement('div');
+      div.className = 'msg you';
+      div.textContent = input.value;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      input.value = '';
+      // simulate reply
+      setTimeout(()=>{ const r = document.createElement('div'); r.className='msg'; r.textContent = "Mentor: Thanks — I got that. Want suggestions?"; box.appendChild(r); box.scrollTop = box.scrollHeight; }, 900);
+    }
+
+    // Mentor chat
+    function sendMentorMessage(){
+      const input = document.getElementById('mentorInput');
+      const box = document.getElementById('mentorMessages');
+      if(!input.value.trim()) return;
+      const div = document.createElement('div');
+      div.className = 'msg you';
+      div.textContent = input.value;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      input.value = '';
+      setTimeout(()=>{ const r = document.createElement('div'); r.className='msg'; r.textContent = "Mentor: Good point — here's a tip: break tasks into 25-min sessions."; box.appendChild(r); box.scrollTop = box.scrollHeight; }, 1200);
+    }
+
+    function startChat(){
+      // open mentors tab and focus input
+      openTab('mentors');
+      setTimeout(()=>document.getElementById('mentorInput').focus(), 250);
+    }
+
+    // ---------- Chart.js graphs ----------
+    // Line chart (usage)
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Sessions',
+          data: [320, 410, 380, 520, 610, 700, 650],
+          tension: 0.35,
+          fill: true,
+          backgroundColor: createGradient(lineCtx, 'rgba(46,213,115,0.12)'),
+          borderColor: '#2ed573',
+          pointRadius: 4,
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{grid:{display:false}},
+          y:{grid:{color:'rgba(15,23,42,0.06)'}}
+        }
+      }
+    });
+
+    // Bar chart (channels)
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type:'bar',
+      data:{
+        labels:['YouTube','Web','App','Referral'],
+        datasets:[{
+          data:[520, 420, 310, 210],
+          borderRadius:6,
+          barThickness:18,
+          backgroundColor: ['#6ec1e4','#2ed573','#00c6ff','#a1cfff']
+        }]
+      },
+      options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{display:false}}}
+    });
+
+    // Pie chart (category share)
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    const pieChart = new Chart(pieCtx, {
+      type:'pie',
+      data:{
+        labels:['Student','Career','Mental','Tech'],
+        datasets:[{data:[45,20,18,17], backgroundColor:['#6ec1e4','#2ed573','#ffd36e','#b2ebf2']}]
+      },
+      options:{plugins:{legend:{position:'bottom'}}}
+    });
+
+    // Doughnut (conversion)
+    const doughCtx = document.getElementById('doughnutChart').getContext('2d');
+    const dough = new Chart(doughCtx,{
+      type:'doughnut',
+      data:{labels:['Signup','Trial','Paid'],datasets:[{data:[60,25,15],backgroundColor:['#6ec1e4','#2ed573','#00c6ff']}]},
+      options:{plugins:{legend:{display:false}},cutout:'60%'}
+    });
+
+    // helper gradient
+    function createGradient(ctx, color){
+      const g = ctx.createLinearGradient(0,0,0,300);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      return g;
+    }
+
+    // Simple demo: update KPI numbers periodically (fake)
+    setInterval(()=>{
+      const users = Math.floor(12000 + Math.random()*2000);
+      const sessions = Math.floor(20000 + Math.random()*4000);
+      const chats = Math.floor(1300 + Math.random()*200);
+      document.getElementById('kpi-users').textContent = users.toLocaleString();
+      document.getElementById('kpi-sessions').textContent = sessions.toLocaleString();
+      document.getElementById('kpi-chats').textContent = chats.toLocaleString();
+    }, 6000);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAATHICARE | Professional Counseling Services</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- upper banner -->
+<div class="top-bar d-flex justify-content-center">
+  Need Help? Talk to our Academic Advisors
+  <a href="#" 
+     data-bs-toggle="modal" 
+     data-bs-target="#freeSessionModal">
+    Request a Call ↗
+  </a>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="freeSessionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 overflow-hidden shadow-lg">
+      <!-- Header with close button -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold text-primary">Get Your Free Counselling Session</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <!-- LEFT PANEL -->
+          <div class="col-lg-5 left-panel d-flex flex-column justify-content-center text-white p-4">
+            <h2 class="fw-bold">SAATHICARE</h2>
+            <h4 class="mb-3">Your All-in-One Counselling Platform</h4>
+            <p class="mb-3">Career, education, medical, mental health & psychological support — all in one place. Our certified counsellors are here to guide you.</p>
+            <ul class="list-unstyled mb-4">
+              <li>✨ Personalized roadmap for your future</li>
+              <li>✨ Talk directly with expert counsellors</li>
+              <li>✨ Explore programs, roles & gain clarity</li>
+            </ul>
+          </div>
+
+          <!-- RIGHT PANEL -->
+          <div class="col-lg-7 p-4">
+            <form id="freeSessionForm" action="https://formspree.io/f/xblzrabj" method="POST">
+  <!-- optional: email subject -->
+  <input type="hidden" name="_subject" value="New Free Session Request from Manogat">
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Email ID *</label>
+    <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your Email ID" required>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Full Name *</label>
+      <input type="text" name="full_name" class="form-control form-control-lg" placeholder="Your Full Name" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-semibold">Area of Need *</label>
+      <select name="area_of_need" class="form-select form-select-lg" required>
+        <option value="">Select Area</option>
+        <option>Career Guidance</option>
+        <option>Education Support</option>
+        <option>Psychological / Mental Health</option>
+        <option>Medical Counselling</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Mobile Number *</label>
+    <input type="tel" name="mobile" class="form-control form-control-lg" placeholder="Enter your mobile number" required>
+  </div>
+
+  <button type="submit" class="btn btn-submit w-100 py-2">Request a Free Session</button>
+  <p class="small text-muted mt-2 text-center">We’ll never share your details.</p>
+</form>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo"><a href="#">SAATHICARE</a></div>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#overseas" class="nav-link">Study Abroad</a>
+      <a href="#counselors" class="nav-link">Counselors</a>
+      <a href="#contact" class="nav-link">Contact</a>
+
+      <span id="authSection">
+        <a href="login.html" class="login-icon" title="Login">
+          <img src="https://cdn-icons-png.flaticon.com/512/295/295128.png" alt="Login">
+        </a>
+      </span>
+      <!-- <a href="login.html" class="login-icon" title="Login" id="userDisplay">
+          <img src="https://cdn-icons-png.flaticon.com/512/295/295128.png" alt="Login">
+      </a> -->
+    </nav>
+    <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero Carousel -->
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active hero-slide" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644');">
+          <div class="carousel-caption">
+            <h1 data-aos="fade-down" data-aos-delay="200">Find Calm, Clarity & Direction</h1>
+            <p data-aos="fade-up" data-aos-delay="400">Professional counseling services for students, families, and individuals.</p>
+            <a href="login.html" class="btn btn-lg btn-custom" data-aos="fade-up" data-aos-delay="600">Book a Session</a>
+          </div>
+        </div>
+        <div class="carousel-item hero-slide" style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300');">
+          <div class="carousel-caption">
+            <h1>Personalized Counseling</h1>
+            <p>We help you overcome stress, anxiety, and relationship challenges.</p>
+            <a href="#services" class="btn btn-lg btn-custom">Explore Services</a>
+          </div>
+        </div>
+        <div class="carousel-item hero-slide" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b');">
+          <div class="carousel-caption">
+            <h1>Your Mental Health Matters</h1>
+            <p>Start your journey towards happiness and inner peace today.</p>
+            <a href="#contact" class="btn btn-lg btn-custom">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <section id="services" class="py-5 section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Services</h2>
+                <p>Comprehensive support for your well-being</p>
+            </div>
+            <div class="h-carousel-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-carousel-wrapper">
+                    <div class="h-carousel">
+                        <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" class="card-img-top" alt="Academic Counseling">
+                                <div class="card-body">
+                                    <h5 class="card-title">Academic & Career Counseling</h5>
+                                    <p class="card-text">Guidance on study stress, career paths, and exam preparation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300" class="card-img-top" alt="Relationship Counseling">
+                                <div class="card-body">
+                                    <h5 class="card-title">Relationship & Family</h5>
+                                    <p class="card-text">Improve communication, resolve conflicts, and build stronger bonds.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://openminds.org.au/wp-content/uploads/2022/12/mental-health-support.jpeg" class="card-img-top" alt="Mental Health Support">
+                                <div class="card-body">
+                                    <h5 class="card-title">Mental Health Support</h5>
+                                    <p class="card-text">Help with stress, anxiety, and depression using proven techniques.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://images.unsplash.com/photo-1594122230689-45899d9e6f69" class="card-img-top" alt="Stress Management">
+                                <div class="card-body">
+                                    <h5 class="card-title">Stress & Anxiety Management</h5>
+                                    <p class="card-text">Learn coping mechanisms and mindfulness to overcome daily pressures.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad" class="card-img-top" alt="Personal Growth">
+                                <div class="card-body">
+                                    <h5 class="card-title">Personal Growth & Self-Esteem</h5>
+                                    <p class="card-text">Unlock your potential, build confidence, and find your life's purpose.</p>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="astro-card">
+                            <div class="card h-100 shadow-sm service-card">
+                                <img src="https://res.cloudinary.com/grand-canyon-university/image/fetch/w_750,h_564,c_fill,g_faces,q_auto/https://www.gcu.edu/sites/default/files/2022-06/GettyImages-1323160047.jpg" class="card-img-top" alt="Youth Counseling">
+                                <div class="card-body">
+                                    <h5 class="card-title">Youth & Teen Counseling</h5>
+                                    <p class="card-text">A safe space for young adults to navigate challenges and emotions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" aria-label="Previous Service">&#10094;</button>
+                    <button class="carousel-btn next" aria-label="Next Service">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cities" class="city-section section-padding" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Explore Popular Cities</h2>
+        <p>Find counseling services in major cities across India</p>
+      </div>
+      <div class="h-carousel-container">
+        <div class="h-carousel-wrapper">
+          <div class="h-carousel">
+            <div class="city-card"><img src="https://tse2.mm.bing.net/th/id/OIP.9ibPqxt43EpezuubqFwFjgHaEp" alt="Chennai"><h5>Chennai</h5></div>
+            <div class="city-card"><img src="https://www.explorebees.com/city/Bengaluru.jpg" alt="Bangalore"><h5>Bangalore</h5></div>
+            <div class="city-card"><img src="https://www.tripsavvy.com/thmb/pAlZ4kx0tM9HFLmgkYbqMlfxaok=/2116x1417/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-846359134-5b515328c9e77c003738e40c.jpg" alt="Delhi"><h5>Delhi</h5></div>
+            <div class="city-card"><img src="https://www.trawell.in/admin/images/upload/144785642Ahmedabad_Askhardham.jpg" alt="Ahmedabad"><h5>Ahmedabad</h5></div>
+            <div class="city-card"><img src="https://wallpapercave.com/wp/wp10257499.jpg" alt="Hyderabad"><h5>Hyderabad</h5></div>
+            <div class="city-card"><img src="https://hblimg.mmtcdn.com/content/hubble/img/pune/mmt/activities/m_Pune_Destination_l_373_584.jpg" alt="Pune"><h5>Pune</h5></div>
+            <div class="city-card"><img src="https://www.fabhotels.com/blog/wp-content/uploads/2018/09/Gateway-of-India-1.jpg" alt="Mumbai"><h5>Mumbai</h5></div>
+            <div class="city-card"><img src="https://th.bing.com/th/id/OIP.4Zi1AJVUgYZni_tXHYAj7QHaFU" alt="Kolkata"><h5>Kolkata</h5></div>
+          </div>
+          <button class="carousel-btn prev" aria-label="Previous City">&#10094;</button>
+          <button class="carousel-btn next" aria-label="Next City">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="overseas" class="py-5 section-padding text-white">
+      <div class="container">
+        <div class="section-title text-start" data-aos="fade-up">
+          <h2 class="fw-bold mb-2 text-warning">Overseas Education</h2>
+          <p class="mb-5 text-light">Unlocking Global Opportunities, One Destination at a Time</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 bg-dark text-white shadow-sm rounded-4 overflow-hidden">
+              <div class="img-wrapper">
+                <img src="https://sulcdn.azureedge.net/content/images/sulekha-home/v1/study-in-uk.webp" class="card-img-top" alt="Study in UK">
+                <div class="overlay"></div>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold">Study Abroad - UK</h5>
+                <ul class="list-unstyled mt-3">
+                  <li>Why Study in UK?</li>
+                  <li>Top Universities in the UK</li>
+                  <li>Popular Courses</li>
+                  <li>Top Scholarships</li>
+                </ul>
+              </div>
+              <div class="card-footer bg-transparent border-0 pt-0">
+                <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                  <span><strong>420</strong><br><small>No. of Colleges</small></span>
+                  <span><strong>₹20 L / Year</strong><br><small>Avg. Cost</small></span>
+                </div>
+                <a href="#" class="btn btn-outline-warning mt-3 w-100">Enquire Now</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 bg-dark text-white shadow-sm rounded-4 overflow-hidden">
+              <div class="img-wrapper">
+                <img src="https://sulcdn.azureedge.net/content/images/sulekha-home/v1/study-in-usa.webp" class="card-img-top" alt="Study in USA">
+                <div class="overlay"></div>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold">Study Abroad - USA</h5>
+                <ul class="list-unstyled mt-3">
+                  <li>Why Study in USA?</li>
+                  <li>Top Universities in the USA</li>
+                  <li>Popular Courses</li>
+                  <li>Top Scholarships</li>
+                </ul>
+              </div>
+              <div class="card-footer bg-transparent border-0 pt-0">
+                <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                  <span><strong>3883</strong><br><small>No. of Colleges</small></span>
+                  <span><strong>₹19.7 L / Year</strong><br><small>Avg. Cost</small></span>
+                </div>
+                <a href="#" class="btn btn-outline-warning mt-3 w-100">Enquire Now</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card h-100 bg-dark text-white shadow-sm rounded-4 overflow-hidden">
+              <div class="img-wrapper">
+                <img src="https://sulcdn.azureedge.net/content/images/sulekha-home/v1/study-in-australia.webp" class="card-img-top" alt="Study in Australia">
+                <div class="overlay"></div>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold">Study Abroad - Australia</h5>
+                <ul class="list-unstyled mt-3">
+                  <li>Why Study in Australia?</li>
+                  <li>Top Universities in Australia</li>
+                  <li>Popular Courses</li>
+                  <li>Top Scholarships</li>
+                </ul>
+              </div>
+              <div class="card-footer bg-transparent border-0 pt-0">
+                <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                  <span><strong>175</strong><br><small>No. of Colleges</small></span>
+                  <span><strong>₹23 L / Year</strong><br><small>Avg. Cost</small></span>
+                </div>
+                <a href="#" class="btn btn-outline-warning mt-3 w-100">Enquire Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="astro-services" class="py-5 section-padding bg-light">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Complimentary Astrology Services</h2>
+          <p>A fun and insightful addition to your wellness journey</p>
+        </div>
+        <div class="h-carousel-container">
+          <div class="h-carousel-wrapper">
+            <div class="h-carousel">
+              <div class="astro-card"><div class="icon-circle"><img src="https://img.icons8.com/ios-filled/80/sun.png" alt="Horoscope"></div><h5>Today's Horoscope</h5><p>Get your free daily horoscope prediction from a top astrologer.</p></div>
+              <div class="astro-card"><div class="icon-circle"><img src="img/solar-system_9634626.png" alt="Free Kundli"></div><h5>Free Kundli</h5><p>Generate your free online kundli report and predict your future with a birth chart.</p></div>
+              <div class="astro-card"><div class="icon-circle"><img src="img/couple_3649345.png" alt="Compatibility"></div><h5>Compatibility</h5><p>Check compatibility with your partner & ignite a love that lasts forever.</p></div>
+              <div class="astro-card"><div class="icon-circle"><img src="https://img.icons8.com/ios-filled/80/wedding-rings.png" alt="Kundli Matching"></div><h5>Kundli Matching</h5><p>Check love compatibility and marriage predictions online.</p></div>
+              <div class="astro-card"><div class="icon-circle"><img src="https://img.icons8.com/ios-filled/80/bull.png" alt="Chinese Horoscope"></div><h5>Chinese Horoscope</h5><p>Discover your inner spirit animal with Chinese astrology.</p></div>
+              <div class="astro-card"><div class="icon-circle"><img src="https://img.icons8.com/ios-filled/80/mandala.png" alt="Panchang"></div><h5>Today Panchang</h5><p>Check auspicious dates & times for celebrations and events.</p></div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous Astro Service">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next Astro Service">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="counselors" class="py-5 section-padding bg-light">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Meet Our Counselors</h2>
+          <p>Experienced professionals dedicated to your growth</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="counselor-card">
+              <div class="counselor-img">
+                <img src="https://t4.ftcdn.net/jpg/02/79/66/93/360_F_279669366_PhgwEIkfB9kMuH0mMlIZgGwgCXgNfgLg.jpg" alt="Dr. Anjali Sharma">
+              </div>
+              <div class="counselor-info">
+                <h4>Dr. Anjali Sharma</h4>
+                <span>Clinical Psychologist</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="counselor-card">
+              <div class="counselor-img">
+                <img src="https://st3.depositphotos.com/15648834/17930/i/450/depositphotos_179308454-stock-photo-indian-business-woman-face-portrait.jpg" alt="Mr. Rohan Verma">
+              </div>
+              <div class="counselor-info">
+                <h4>Mr. Rohan Verma</h4>
+                <span>Career & Academic Advisor</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="counselor-card">
+              <div class="counselor-img">
+                <img src="https://t4.ftcdn.net/jpg/02/79/66/93/360_F_279669366_PhgwEIkfB9kMuH0mMlIZgGwgCXgNfgLg.jpg" alt="Mrs. Priya Desai">
+              </div>
+              <div class="counselor-info">
+                <h4>Mrs. Priya Desai</h4>
+                <span>Family & Relationship Expert</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="counselor-card">
+              <div class="counselor-img">
+                <img src="https://st3.depositphotos.com/15648834/17930/i/450/depositphotos_179308454-stock-photo-indian-business-woman-face-portrait.jpg" alt="Mr. Sameer Khan">
+              </div>
+              <div class="counselor-info">
+                <h4>Mr. Sameer Khan</h4>
+                <span>Stress & Anxiety Specialist</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="testimonials" class="py-5 section-padding">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>What Our Clients Say</h2>
+          <p>Real stories from people we've helped on their journey</p>
+        </div>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"SAATHICARE provided a safe and understanding space. My counselor helped me navigate career anxiety with practical strategies. I feel much more confident now."</p>
+                <h5 class="testimonial-author">- Aisha R.</h5>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"The family counseling sessions were transformative for us. We learned to communicate better and resolve conflicts constructively. Highly recommended."</p>
+                <h5 class="testimonial-author">- The Gupta Family</h5>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"I was struggling with exam stress, and the academic counseling was a lifesaver. My grades improved, and my overall mental well-being is so much better."</p>
+                <h5 class="testimonial-author">- Vikram S.</h5>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="py-5 section-padding">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Get In Touch</h2>
+          <p>We're here to help. Reach out to us for any inquiries or to book a session.</p>
+        </div>
+        <div class="row" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-6">
+            <form action="https://formspree.io/f/xblzrabj" method="POST" class="contact-form">
+  <!-- optional subject for the email -->
+  <input type="hidden" name="_subject" value="New Contact Message from Website">
+
+  <div class="row">
+    <div class="col-md-6 form-group mb-3">
+      <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+    </div>
+    <div class="col-md-6 form-group mb-3">
+      <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+    </div>
+  </div>
+
+  <div class="form-group mb-3">
+    <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+  </div>
+
+  <div class="form-group mb-3">
+    <textarea name="message" class="form-control" rows="5" placeholder="Message" required></textarea>
+  </div>
+
+  <div class="text-center">
+    <button type="submit" class="btn btn-lg btn-custom">Send Message</button>
+  </div>
+</form>
+
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0">
+            <div class="contact-info">
+              <h3>SAATHICARE Headquarters</h3>
+              <p>435 main road north-east Lane, Pune City, 411001</p>
+              <p><strong>Phone:</strong> +91 8090806731</p>
+              <p><strong>Email:</strong> abhishek_panday@saathicare.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  
+<footer class="footer-manogat mt-5">
+  <div class="container py-5">
+    <div class="row gy-4">
+
+      <!-- Brand + Mission -->
+      <div class="col-md-5">
+        <div class="d-flex align-items-center mb-3">
+          <!-- Simple text logo — replace with an image if you have one -->
+          <h2 class="m-0 fw-bold manogat-logo">SAATHICARE<span class="accent">.</span></h2>
+        </div>
+        <p class="lead-sm text-muted">
+          SAATHICARE — compassionate, evidence-based counselling across life stages.  
+          From <strong>career & education</strong> guidance to <strong>medical & psychological</strong> support and <strong>family & relationship</strong> therapy — our licensed professionals help you find clarity, build resilience, and move forward.
+        </p>
+
+        <ul class="list-unstyled small text-muted mb-3">
+          <li><strong>Phone:</strong> <a href="tel:+918090806731" class="text-reset">+91 8090806731</a></li>
+          <li><strong>Email:</strong> <a href="mailto:sujalmishra5591@gmail.com" class="text-reset">sujal_mishra@saathicare.com</a></li>
+          <li><strong>Location:</strong> Wellness Center, 123 Calm Street, Your City</li>
+        </ul>
+
+        <div class="mb-3">
+          <a href="" class="btn btn-warning btn-sm me-2" target="_blank" rel="noopener">Book a Free 15-min Consultation</a>
+          <a href="" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener">Explore Services</a>
+        </div>
+
+        <div class="mt-3">
+          <a href="" class="social-btn" aria-label="Instagram" target="_blank" rel="noreferrer">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="" class="social-btn" aria-label="Facebook" target="_blank" rel="noreferrer">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="" class="social-btn" aria-label="YouTube" target="_blank" rel="noreferrer">
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noreferrer">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services (short list with quick links) -->
+      <div class="col-md-4">
+        <h5 class="fw-bold text-white">Our Counseling Services</h5>
+        <p class="text-muted small">Personalized care, licensed experts, confidential sessions — in person or via teletherapy.</p>
+
+        <div class="d-flex flex-wrap gap-2 service-tags">
+          <a href="./availabeSoon.html" class="tag-link">Career Counseling</a>
+          <a href="./availabeSoon.html" class="tag-link">Academic & Study Abroad</a>
+          <a href="./availabeSoon.html" class="tag-link">Psychological Therapy</a>
+          <a href="./availabeSoon.html" class="tag-link">Medical / Pre/Post Surgery Support</a>
+          <a href="./availabeSoon.html" class="tag-link">Family & Couples</a>
+          <a href="./availabeSoon.html" class="tag-link">Child & Adolescent</a>
+          <a href="./availabeSoon.html" class="tag-link">Addiction & Recovery</a>
+          <a href="./availabeSoon.html" class="tag-link">Workplace / Career Coaching</a>
+          <a href="./availabeSoon.html" class="tag-link">Teletherapy</a>
+          <a href="./availabeSoon.html" class="tag-link">Workshops & Group Therapy</a>
+        </div>
+
+        <div class="mt-3">
+          <small class="text-muted">
+            Why SAATHICARE? Licensed counselors • Evidence-based methods • Customized treatment plans • Flexible scheduling • Confidential care
+          </small>
+        </div>
+      </div>
+
+      <!-- Professionals / Quick links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold text-white">Find a Professional</h5>
+        <ul class="list-unstyled">
+          <li><a href="./availabeSoon.html" class="text-reset">Clinical Psychologists</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Psychiatrists</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Career & Vocational Advisors</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Educational Consultants</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Marriage & Family Therapists</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Addiction Counselors</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Teletherapy Specialists</a></li>
+        </ul>
+
+        <h6 class="mt-3 fw-bold text-white">Resources</h6>
+        <ul class="list-unstyled">
+          <li><a href="./availabeSoon.html" class="text-reset">Articles & Guides</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">FAQs</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Corporate Wellness</a></li>
+          <li><a href="./availabeSoon.html" class="text-reset">Session & Pricing</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="row mt-4 pt-4 border-top">
+      <div class="col-md-6 d-flex align-items-center">
+        <small class="text-muted">© <span id="year"></span> SAATHICARE. All rights reserved. <a href="https://manogat.com" class="text-reset ms-2">SAATHICARE.com</a></small>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="" class="text-reset me-3">Terms</a>
+        <a href="" class="text-reset me-3">Privacy</a>
+        <a href="" class="text-reset">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Chat Button -->
+  <button id="chatbot-toggle" class="floating-chat" aria-label="Open chat">💬</button>
+
+  <!-- Chat Panel -->
+  <div id="chatbot-container" class="chat-panel hidden">
+    <div class="chat-header">
+      <div>
+        <strong>SAATHICARE Assistant</strong>
+        <div class="chat-sub">Academic · Relationship · Stress · Growth · Youth</div>
+      </div>
+      <button id="close-chat" class="chat-close">✕</button>
+    </div>
+
+    <div id="chat-box" class="chat-body"></div>
+
+    <div class="chat-form">
+      <input id="user-input" type="text" placeholder="Type your message..." required />
+      <button type="button" onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="chat-footer-note">
+      <small>Answers come from SAATHICARE FAQ. If not found, AI will respond.</small>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const authSection = document.getElementById('authSection');
+    const username = localStorage.getItem('username'); // your login sets this
+
+    if (username) {
+      // show Dashboard + Logout
+      authSection.innerHTML = `
+        <div class="d-flex align-items-center gap-2">
+          <span class="text-dark fw-semibold">Hi, ${username}</span>
+          <a href="dashboard.html" class="btn btn-sm btn-primary">Dashboard</a>
+          <button id="logoutBtn" class="btn btn-sm btn-danger">Logout</button>
+        </div>
+      `;
+
+      // add logout event
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('username');
+        location.reload();
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
